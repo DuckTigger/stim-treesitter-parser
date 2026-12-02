@@ -21,10 +21,13 @@ module.exports = grammar({
     ),
     measurement_instruction: $ => seq(
       choice('M', 'MR', 'MRX', 'MRY', 'MRZ', 'MX', 'MY', 'MZ'),
+      optional($.tag),
+      optional($.coords),
       repeat1($.target)
     ),
     mpp_instruction: $ => seq(
       'MPP',
+      optional($.tag),
       optional($.coords),
       repeat1($.mpp_target)
     ),
@@ -35,18 +38,22 @@ module.exports = grammar({
     pauli_target: $ => /[XYZ]\d+/,
     detector_instruction: $ => prec.right(seq(
       'DETECTOR',
+      optional($.tag),
       optional($.coords),
       repeat1($.record_ref)
     )),
     observable_instruction: $ => prec.right(seq(
       'OBSERVABLE_INCLUDE',
+      optional($.tag),
       optional($.coords),
       repeat1($.record_ref)
     )),
-    gate_instruction: $ => seq(
+    gate_instruction: $ => prec.right(seq(
       $.gate_name,
-      repeat1($.target)
-    ),
+      optional($.tag),
+      // record_ref allows classically controlled gates, e.g. CZ rec[-1] 5
+      repeat1(choice($.target, $.record_ref))
+    )),
     gate_name: $ => choice(
       'H', 'X', 'Y', 'Z', 'S', 'S_DAG',
       'SQRT_X', 'SQRT_X_DAG', 'SQRT_Y', 'SQRT_Y_DAG', 'SQRT_Z', 'SQRT_Z_DAG',
@@ -57,6 +64,7 @@ module.exports = grammar({
     ),
     noise_channel: $ => prec.right(seq(
       $.noise_name,
+      optional($.tag),
       optional($.coords),
       repeat1($.target),
     )),
@@ -68,16 +76,19 @@ module.exports = grammar({
     ),
     qubit_coords: $ => seq(
       'QUBIT_COORDS',
+      optional($.tag),
       $.coords,
       $.integer
     ),
     shift_coords: $ => seq(
       'SHIFT_COORDS',
+      optional($.tag),
       $.coords
     ),
-    tick: $ => 'TICK',
+    tick: $ => seq('TICK', optional($.tag)),
     repeat_block: $ => seq(
       'REPEAT',
+      optional($.tag),
       $.integer,
       '{',
       repeat($._statement),
@@ -104,6 +115,9 @@ module.exports = grammar({
       repeat(seq(',', $.number)),
       ')'
     ),
+    // Stim instruction tag, e.g. DETECTOR[boundary_A_Z_xmax]. Must follow the
+    // instruction name with no whitespace; contents are arbitrary text up to ']'.
+    tag: $ => token.immediate(seq('[', /[^\]\r\n]*/, ']')),
     integer: $ => /\d+/,
     negative_integer: $ => /-\d+/,
     number: $ => choice(
