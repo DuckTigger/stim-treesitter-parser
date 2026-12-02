@@ -102,3 +102,43 @@ QUBIT_COORDS(0, 0) 0
       (number)
       (number))
     (integer)))
+==================
+Detector with tag containing underscores
+==================
+
+DETECTOR[stabiliser=Z,postselect,boundary_A_Z_xmax](8, 9, 0) rec[-15]
+
+---
+
+(source_file
+  (detector_instruction
+    (tag)
+    (coords (number) (number) (number))
+    (record_ref (negative_integer))))
+
+==================
+Measurement with noise argument
+==================
+
+MX(0.001) 144
+
+---
+
+(source_file
+  (measurement_instruction
+    (coords (number))
+    (target (integer))))
+
+==================
+Classically controlled gate
+==================
+
+CZ rec[-13] 50
+
+---
+
+(source_file
+  (gate_instruction
+    (gate_name)
+    (record_ref (negative_integer))
+    (target (integer))))

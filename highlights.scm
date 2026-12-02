@@ -11,6 +11,9 @@
 (detector_instruction) @type.builtin
 (observable_instruction) @type.builtin
 
+;; Instruction tags, e.g. DETECTOR[boundary_A_Z_xmax]
+(tag) @attribute
+
 ;; Record references
 (record_ref) @variable.builtin
 (standalone_record_ref) @variable.builtin

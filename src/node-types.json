@@ -29,6 +29,10 @@
         {
           "type": "record_ref",
           "named": true
+        },
+        {
+          "type": "tag",
+          "named": true
         }
       ]
     }
@@ -43,6 +47,14 @@
       "types": [
         {
           "type": "gate_name",
+          "named": true
+        },
+        {
+          "type": "record_ref",
+          "named": true
+        },
+        {
+          "type": "tag",
           "named": true
         },
         {
@@ -71,6 +83,14 @@
       "required": true,
       "types": [
         {
+          "type": "coords",
+          "named": true
+        },
+        {
+          "type": "tag",
+          "named": true
+        },
+        {
           "type": "target",
           "named": true
         }
@@ -91,6 +111,10 @@
         },
         {
           "type": "mpp_target",
+          "named": true
+        },
+        {
+          "type": "tag",
           "named": true
         }
       ]
@@ -133,6 +157,10 @@
           "named": true
         },
         {
+          "type": "tag",
+          "named": true
+        },
+        {
           "type": "target",
           "named": true
         }
@@ -164,6 +192,10 @@
         {
           "type": "record_ref",
           "named": true
+        },
+        {
+          "type": "tag",
+          "named": true
         }
       ]
     }
@@ -182,6 +214,10 @@
         },
         {
           "type": "integer",
+          "named": true
+        },
+        {
+          "type": "tag",
           "named": true
         }
       ]
@@ -263,6 +299,10 @@
           "named": true
         },
         {
+          "type": "tag",
+          "named": true
+        },
+        {
           "type": "tick",
           "named": true
         }
@@ -274,11 +314,15 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": true,
       "types": [
         {
           "type": "coords",
+          "named": true
+        },
+        {
+          "type": "tag",
           "named": true
         }
       ]
@@ -377,6 +421,21 @@
         },
         {
           "type": "underscore",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "tick",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "tag",
           "named": true
         }
       ]
@@ -575,6 +634,10 @@
     "named": false
   },
   {
+    "type": "TICK",
+    "named": false
+  },
+  {
     "type": "X",
     "named": false
   },
@@ -652,7 +715,7 @@
     "named": false
   },
   {
-    "type": "tick",
+    "type": "tag",
     "named": true
   },
   {
